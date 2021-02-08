@@ -1,30 +1,3 @@
-The *TopoXL* project is aimed to provide basic functionality for working with spatial data in a spreadsheet. This, in conjunction with basic data manipulation capabilities, expose a quick way of performing computation and analysis on data which is described by coordinates without the need of a graphical interface. The functionality is designed to be used as a user-defined function (UDF) library in *Microsoft Excel* environment. It is not designed to be a replacement for a CAD or GIS environment nor to provide the full functionality exposed by such environments. *TopoXL* deals with linear referencing and coordinate geometry problems but is limited to the capabilities of a spreadsheet. For a full description of its functionality please check the [Documentation](#Documentation) section of this document.
-
-*TopoXL* is available under the [GNU General Public License](https://github.com/pastevalue/topoXL/blob/master/LICENSE)
-
-# Table of Contents
-
-- [Installation](#installation)
-- [UDF Documentation](#udf-documentation)
-  * [General Notes](#general-notes)
-  * [Centerline Functions](#centerline-functions)
-    + [Terms and Concepts](#terms-and-concepts)
-    + [Summary](#summary)
-    + [Initialize *Centerline* Objects](#initialize--centerline--objects)
-      - [Initialisation Table Description](#initialisation-table-description)
-    + [Functions Help](#functions-help)
-      - [*clPntByMeasOffset* - Centerline Point by Measure and Offset](#-clpntbymeasoffset----centerline-point-by-measure-and-offset)
-      - [*clMeasOffsetOfPnt* - Centerline Measure and Offset of Point](#-clmeasoffsetofpnt----centerline-measure-and-offset-of-point)
-      - [*clYatX* - Centerline Y Value at X Value](#-clyatx----centerline-y-value-at-x-value)
-      - [*clXatY* - Centerline X Value at Y Value](#-clxaty----centerline-x-value-at-y-value)
-
-
-# Installation
-
-The *TopoXL.xlsm* file is the macro-enabled file which contains all the functionality of *TopoXL*. Click [here](https://github.com/pastevalue/topoXL/raw/master/TopoXL.xlsm) to download it.
- 
-
-# UDF Documentation
 ## General Notes
 - The definitions, notations and concepts used by this library should be understood in the context of this library only.
 - A point represents a location is defined by coordinates XY(Z), where X is the *abscissa* and Y is the *ordinate* 
@@ -33,7 +6,7 @@ The *TopoXL.xlsm* file is the macro-enabled file which contains all the function
 
 ## Centerline Functions
 ### Terms and Concepts
-A *Centerline*  is an imaginary line along the center of a road, railway, culvert, etc. It's made of one or more geometry elements of the following type: line segment, circular arc, Cornu/Euler spiral.
+A *Centerline*  is an imaginary line along the center of a road, railway, culvert, etc. It's made of one or more geometry elements of the following types: line segment, circular arc, Cornu/Euler spiral.
 
 A geometry element has a starting point and an ending point defined which relate to the start and end of its geometry.
 
@@ -52,9 +25,9 @@ The geometry element, measure, offset and their properties are shown in the figu
 - for a given *centerline*, *measure* and *offset*, calculate the *Point*
 - for a given *centerline* and coordinate (X/Y), calculate the other coordinate (Y/X)
 
-*Centerline* referencing functions work only if a *centerline* object has been successfully initialized prior to the function call (see [Initialize *Centerline* Objects](###Initialize *Centerline* Objects)).
+*Centerline* referencing functions work only if a *centerline* object has been successfully initialized prior to the function call (see [Initialize Centerline Objects](###Initialize Centerline Objects)).
 
-### Initialize *Centerline* Objects
+### Initialize Centerline Objects
 A *Centerline* object can be initialized from an *Excel table object*/VBA ListObject (not *Excel data range*). The initialisation is done when the workbook is opened (triggered by the workbook open event).
 
 #### Initialisation Table Description
@@ -104,7 +77,7 @@ An example of a valid *centerline* input table is provided below.
 
 ### Functions Help
 The *centerline* functions are stored in the *UDF_CL* module. Their names are prefixed with *cl*.
-#### *clPntByMeasOffset* - Centerline Point by Measure and Offset
+#### clPntByMeasOffset - Centerline Point by Measure and Offset
 
 ##### Parameters
 - *clName* (text): the name of the reference *centerline* used for computation
@@ -120,7 +93,7 @@ Returns the coordinates of the point calculated at the given *measure* and *offs
 - *#N/A*: no *centerline* with the name *clName* was found
 - *#NUM!*: *measure* value is out of range, that is, the *centerline* has no element such that *start measure <= measure <= end measure*
 
-#### *clMeasOffsetOfPnt* - Centerline Measure and Offset of Point
+#### clMeasOffsetOfPnt - Centerline Measure and Offset of Point
 ##### Parameters
 - *clName* (text): the name of the reference *centerline* used for computation
 - *X* (number): the X value of the input location
@@ -135,7 +108,7 @@ Returns the centerline reference, *measure* and *offset*, of the given coordinat
 - *#N/A*: no *centerline* with the name *clName* was found
 - *#NUM!*: coordinates not covered by the *centerline*, that is, the *centerline* has no element such that a perpendicular from the given coordinates to one of its elements exists
 
-#### *clYatX* - Centerline Y Value at X Value
+#### clYatX - Centerline Y Value at X Value
 ##### Parameters
 - *clName* (text): the name of the reference *centerline* used for computation
 - *X* (number): the X value for which Y value must be computed
@@ -150,7 +123,7 @@ Returns the Y value computed at the given X value. In the scenario of multiple *
 - *#N/A*: no centerline with the name *clName* was found
 - *#NUM!*: X value not covered by the *centerline*, that is, the *centerline* has no element such that *Xmin <= X <= Xmax*
 
-#### *clXatY* - Centerline X Value at Y Value
+#### clXatY - Centerline X Value at Y Value
 ##### Parameters
 - *clName* (text): the name of the reference *centerline* used for computation
 - *Y* (number): the Y value for which X value must be computed
@@ -166,4 +139,135 @@ Returns the X value computed at the given Y value. In the scenario of multiple *
 - *#NUM!*: Y value not covered by the *centerline*, that is, the *centerline* has no element such that *Ymin <= Y <= Ymax*
 
 
+## ACAD Script Generator Functions
+### Summary
+Functions in this category can be used to create *AutoCAD* instructions for either the command line or script files (*.scr* file extension).
+The script commands include:
 
+- entities creation: *Point*, *Polyline*, *3D Polyline* and *Text*
+- actions: change layer and insert blocks
+
+### Functions Help
+
+The ACAD Script Generator functions are stored in the *UDF_ACADscr* module. Their names are prefixed with *acadScr*.
+Because of the carriage return/new line character used with some of the AutoCAD commands, when the output of these functions is copied from a cell within a spreadsheet, Excel adds the " (double quotes symbol) at the start and at the end. This should be removed before usage.
+
+#### acadScrPnt - AutoCAD Script Point
+
+##### Parameters
+- *values* (range/array): a list of values representing 2D/3D coordinates
+
+##### Result
+
+Result type: text
+
+Returns a text representing the AutoCAD script for the creation of *Points* with the specified coordinates.
+
+Formula result examples:
+
+```
+ point 10,20
+ point 10,20,30
+```
+
+
+##### Errors returned
+- *#NUM!*: the *values* are not numeric
+- *#NUM!*: the *values* range/array doesn't have 2 or 3 columns (2D/3D coordinates)
+
+
+
+#### acadScrPLine - AutoCAD Script Polyline
+
+##### Parameters
+- *values* (range/array): a list of values representing 2D/3D coordinates
+
+##### Result
+
+Result type: text
+
+Returns a text representing the AutoCAD script for the creation of *(3D) Polylines* with the specified coordinates.
+
+Formula result examples:
+
+```
+pline 11,12
+21,22
+3dpoly 11,12,13
+21,22,23
+```
+
+##### Errors returned
+- *#NUM!*: the *values* are not numeric
+- *#NUM!*: the *values* range/array doesn't have 2 or 3 columns (2D/3D coordinates)
+- *#NUM!*: the *values* range/array doesn't have at least 2 rows (minimum two points required for a polyline entity)
+
+#### acadScrSText  - AutoCAD Script Single Line Text
+
+##### Parameters
+- *values* (range/array): a list of values representing options of the *text* *AutoCAD* command: coordinates 2D/3D, height, rotation angle, text
+
+##### Result
+
+Result type: text
+
+Returns a text representing the AutoCAD script for the creation of *Texts* with the specified options.
+
+Formula result examples:
+
+```
+-text 10,20 1 0 Sample
+-text 10,20,30 1 0 Sample
+```
+
+##### Errors returned
+- *#NUM!*: the values in columns 1, 2, 3, 4 (or 5) are not numeric
+- *#NUM!*: the *values* range/array doesn't have 5 or 6 columns (2D/3D coordinates)
+
+
+#### acadScrChngLyr  - AutoCAD Script Change Active Layer
+
+##### Parameters
+- *lyr* (text): a layer name
+
+##### Result
+
+Result type: text
+
+Returns a text representing the AutoCAD script for setting/creating a layer
+
+Formula result examples:
+
+```
+-layer m test_layer
+```
+
+##### Errors returned
+- no errors returned
+
+#### acadScrInsBl  - AutoCAD Script Insert Block
+
+##### Parameters
+- *values* (range/array): a list of values representing options of the *insert* *AutoCAD* command: block name, coordinates 2D/3D, X scale factor, Y scale factor, rotation angle
+
+##### Result
+
+Result type: text
+
+Returns a text representing the AutoCAD script for the insertion of *Blocks* with the specified options.
+
+Formula result examples:
+
+```
+-insert BlockA
+10,20
+1
+1
+0
+```
+
+##### Errors returned
+- *#NUM!*: the values in columns 2, 3, 4, 5, 6 (or 7) are not numeric
+- *#NUM!*: the *values* range/array doesn't have 6 or 7 columns (2D/3D coordinates)
+
+## Coordinate Geometry Functions
