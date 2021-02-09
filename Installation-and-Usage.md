@@ -1,5 +1,5 @@
 # Installation
-The quickest way to get the functionality of *TopoXL* available in Microsoft Excel is to [download](TopoXL.xlsm) the macro-enabled file which contains all the embedded macros programmed in Visual Basic for Application as well as demo sheets with examples for every function in the library.
+The quickest way to get the functionality of *TopoXL* available in Microsoft Excel is to [download](https://github.com/pastevalue/topoXL/raw/master/TopoXL.xlsm) the macro-enabled file which contains all the embedded macros programmed in Visual Basic for Application as well as demo sheets with examples for every function in the library.
 
 Alternatively, for advanced users, files from the [src](https://github.com/pastevalue/topoXL/tree/master/src) folder can be downloaded and imported in an existing macro-enabled *Excel* file. In this scenario you'll need to ensure that for a specific file all dependencies are downloaded.
 
