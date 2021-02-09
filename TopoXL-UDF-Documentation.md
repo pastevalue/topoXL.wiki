@@ -1,6 +1,6 @@
 ## General Notes
 - The definitions, notations and concepts used by this library should be understood in the context of this library only.
-- A point represents a location is defined by coordinates XY(Z), where X is the *abscissa* and Y is the *ordinate* 
+- A point represents a location which is defined by coordinates XY(Z), where X is the *abscissa* and Y is the *ordinate* 
 - An *Excel Array* is defined as a list of values. Some functions of this library return *Excel Arrays*. These functions should be used as *Array Formula* (*Ctrl + Shift + Enter*)
 
 
@@ -271,3 +271,228 @@ Formula result examples:
 - *#NUM!*: the *values* range/array doesn't have 6 or 7 columns (2D/3D coordinates)
 
 ## Coordinate Geometry Functions
+
+#### cgDist2D- COGO Distance 2D
+
+##### Parameters
+- *x1* (number): X coordinate of the first point
+- *y1* (number): Y coordinate of the first point
+- *x2* (number): X coordinate of the second point
+- *y2* (number): Y coordinate of the second point
+
+##### Result
+
+Result type: number
+
+Returns the 2D distance between two points defined by their coordinates
+##### Errors returned
+- no errors returned
+
+#### cgDist3D- COGO Distance 3D
+
+##### Parameters
+- *x1* (number): X coordinate of the first point
+- *y1* (number): Y coordinate of the first point
+- *z1* (number): Z coordinate of the first point
+- *x2* (number): X coordinate of the second point
+- *y2* (number): Y coordinate of the second point
+- *z2* (number): Z coordinate of the second point
+
+##### Result
+
+Result type: number
+
+Returns the 3D distance between two points defined by their coordinates
+##### Errors returned
+- no errors returned
+
+#### cgTheta- COGO Theta
+
+##### Parameters
+- *x1* (number): X coordinate of the first point
+- *y1* (number): Y coordinate of the first point
+- *x2* (number): X coordinate of the second point
+- *y2* (number): Y coordinate of the second point
+
+##### Result
+
+Result type: number
+
+Returns the angle in radians between the positive x-axis and the line defined by input coordinates. The returned value is within range (-PI, PI] and it is the same as the result of *ATAN2* function of *Excel*. A positive value represents a counterclockwise angle from x-axis and a negative value represents a clockwise angle.
+
+##### Errors returned
+- *#NUM!*: the input coordinates define the same location
+
+#### cgSide- COGO Side
+
+##### Parameters
+- *x1* (number): reference line first point X coordinate
+- *y1* (number): reference line first point Y coordinate
+- *x2* (number): reference line second point X coordinate
+- *y2* (number): reference line second point Y coordinate
+- *x* (number): check side location X coordinate
+- *y* (number): check side location Y coordinate
+
+##### Result
+
+Result type: number
+
+Returns a number representing the side of a location relative to a reference line:
+* -1, if location is on the left
+* 0, if location is on the line
+* 1, if location is on the right
+
+Left and right are determined based on the reference line coordinates. Location 1 = start and location 2 = end point.
+
+##### Errors returned
+- *#NUM!*: the input coordinates of the reference line define the same location
+
+#### cgCooInBB- COGO Coordinates in Bounding Box
+
+##### Parameters
+- *x* (number): X coordinate
+- *y* (number): Y coordinate
+- *x1* (number): bounding box first corner X coordinate
+- *y1* (number): bounding box first corner Y coordinate
+- *x2* (number): bounding box second corner X coordinate
+- *y2* (number): bounding box second corner Y coordinate
+
+Location 1 and 2 defining the bounding box must be opposite corners
+
+##### Result
+
+Result type: Boolean
+
+Returns TRUE if the input coordinates are inside (on the edge inclusive) the defined bounding box, FALSE otherwise.
+
+##### Errors returned
+- no errors returned
+
+#### cgIntLbyCooAndTh- COGO Intersection of Lines by Coordinates and Theta
+
+##### Parameters
+- *x1* (number): X coordinate of a point on the first line
+- *y1* (number): Y coordinate of a point on the first line
+- *theta1* (number): theta of the first line as returned by *cgTheta/ATAN2* functions
+- *x2* (number): X coordinate of a point on the second line
+- *y2* (number): Y coordinate of a point on the second line
+- *theta2* (number): theta of the second line as returned by *cgTheta/ATAN2* functions
+
+##### Result
+
+Result type: *Excel Array* – two numbers
+
+Returns the coordinates of the intersection point between the two lines defined as input.
+
+##### Errors returned
+- *#N/A*: no intersection is found between the two input lines
+
+#### cgIntLSbyCoo- COGO Intersection of Line Segments by Coordinates
+
+##### Parameters
+- *x1* (number): X coordinate of the first line start point
+- *y1* (number): Y coordinate of the first line start point
+- *x2* (number): X coordinate of the first line end point
+- *y2* (number): Y coordinate of the first line end point
+- *x3* (number): X coordinate of the second line start point
+- *y3* (number): Y coordinate of the second line start point
+- *x4* (number): X coordinate of the second line end point
+- *y4* (number): Y coordinate of the second line end point
+
+##### Result
+
+Result type: *Excel Array* – two numbers
+
+Returns the coordinates of the intersection point between the two line segments (not lines) defined as input.
+
+##### Errors returned
+- *#N/A*: no intersection is found between the two input line segments
+
+#### cgIntLbyCooAndDs- COGO Intersection of Lines by Coordinates and Deltas
+
+##### Parameters
+- *x1* (number): X coordinate of a point on the first line
+- *y1* (number): Y coordinate of a point on the first line
+- *dx1* (number): X coordinate variation/difference of a second point on the first line
+- *dy1* (number): Y coordinate variation/difference of a second point on the first line
+- *x2* (number): X coordinate of a point on the second line
+- *y2* (number): Y coordinate of a point on the second line
+- *dx2* (number): X coordinate variation/difference of a second point on the second line
+- *dy2* (number): Y coordinate variation/difference of a second point on the second line
+
+##### Result
+
+Result type: *Excel Array* – two numbers
+
+Returns the coordinates of the intersection point between the two lines defined as input.
+
+##### Errors returned
+- *#N/A*: no intersection is found between the two input lines
+
+#### cgIntPLbyCoo- COGO Intersection of Polylines by Coordinates
+
+##### Parameters
+- coos1 (range/array): a list of values representing 2D coordinates of the first polyline
+- coos2 (range/array): a list of values representing 2D coordinates of the second polyline
+
+##### Result
+
+Result type: *Excel Array* – (2 x number of intersection points found) numbers
+
+Returns the coordinates of all the intersection points between the two polylines defined as input.
+
+##### Errors returned
+- *#N/A*: no intersection is found between the two input polylines
+
+#### cgExtTrimLS- COGO Extend/Trim Line Segment
+
+##### Parameters
+- *x1* (number): X coordinate of the line segment start point
+- *y1* (number): Y coordinate of the line segment start point
+- *x2* (number): X coordinate of the line segment end point
+- *y2* (number): Y coordinate of the line segment end point
+- *length* (number): the extended/trimmed length value. A negative value trims the line segment and a positive one extends it
+- *part* (number): the part on which the line segment is extended/trimmed (-1 = start, 0 = start and end, 1 = end of line segment)
+
+##### Result
+
+Result type: *Excel Array* – four numbers
+
+Returns the coordinates of the extended/trimmed line segment.
+
+##### Errors returned
+- *#NUM!*: the *part* value is not -1, 0 or 1
+- *#NUM!*: the input coordinates define the same location
+
+#### cgOffsetLS- COGO Offset Line Segment
+
+##### Parameters
+- *x1* (number): X coordinate of the line segment start point
+- *y1* (number): Y coordinate of the line segment start point
+- *x2* (number): X coordinate of the line segment end point
+- *y2* (number): Y coordinate of the line segment end point
+- *offset* (number): the offset value. A negative value offsets the line segment on the left and a positive one on the right
+
+##### Result
+
+Result type: *Excel Array* – four numbers
+
+Returns the coordinates of the offseted line segment.
+
+##### Errors returned
+- *#NUM!*: the input coordinates define the same location
+
+#### cgAreaByCoo- COGO Area by Coordinates
+
+##### Parameters
+- coos (range/array): a list of values representing 2D coordinates of a polygon
+
+##### Result
+
+Result type: number
+
+Returns the area of the polygon defined by the input coordinates
+
+##### Errors returned
+- *#NUM!: the *coos* range/array doesn't have 2 columns (2D coordinates)
+- *#NUM!: the *coos* range/array doesn't have at least 3 sets of coordinates (minimum 3 points required to define a polygon)
