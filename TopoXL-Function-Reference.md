@@ -1,3 +1,38 @@
+- [General Notes](#general-notes)
+- [Centerline Functions](#centerline-functions)
+  * [Terms and Concepts](#terms-and-concepts)
+  * [Summary](#summary)
+  * [Initialize Centerline Objects](#initialize-centerline-objects)
+    + [Initialisation Table Description](#initialisation-table-description)
+  * [Functions Help](#functions-help)
+    + [clPntByMeasOffset - Centerline Point by Measure and Offset](#clpntbymeasoffset---centerline-point-by-measure-and-offset)
+    + [clMeasOffsetOfPnt - Centerline Measure and Offset of Point](#clmeasoffsetofpnt---centerline-measure-and-offset-of-point)
+    + [clYatX - Centerline Y Value at X Value](#clyatx---centerline-y-value-at-x-value)
+    + [clXatY - Centerline X Value at Y Value](#clxaty---centerline-x-value-at-y-value)
+- [ACAD Script Generator Functions](#acad-script-generator-functions)
+  * [Summary](#summary-1)
+  * [Functions Help](#functions-help-1)
+    + [acadScrPnt - AutoCAD Script Point](#acadscrpnt---autocad-script-point)
+    + [acadScrPLine - AutoCAD Script Polyline](#acadscrpline---autocad-script-polyline)
+    + [acadScrSText  - AutoCAD Script Single Line Text](#acadscrstext----autocad-script-single-line-text)
+    + [acadScrChngLyr  - AutoCAD Script Change Active Layer](#acadscrchnglyr----autocad-script-change-active-layer)
+    + [acadScrInsBl  - AutoCAD Script Insert Block](#acadscrinsbl----autocad-script-insert-block)
+- [Coordinate Geometry Functions](#coordinate-geometry-functions)
+  * [Summary](#summary-2)
+  * [Functions Help](#functions-help-2)
+    + [cgDist2D- COGO Distance 2D](#cgdist2d--cogo-distance-2d)
+    + [cgDist3D- COGO Distance 3D](#cgdist3d--cogo-distance-3d)
+    + [cgTheta- COGO Theta](#cgtheta--cogo-theta)
+    + [cgSide- COGO Side](#cgside--cogo-side)
+    + [cgCooInBB- COGO Coordinates in Bounding Box](#cgcooinbb--cogo-coordinates-in-bounding-box)
+    + [cgIntLbyCooAndTh- COGO Intersection of Lines by Coordinates and Theta](#cgintlbycooandth--cogo-intersection-of-lines-by-coordinates-and-theta)
+    + [cgIntLSbyCoo- COGO Intersection of Line Segments by Coordinates](#cgintlsbycoo--cogo-intersection-of-line-segments-by-coordinates)
+    + [cgIntLbyCooAndDs- COGO Intersection of Lines by Coordinates and Deltas](#cgintlbycooandds--cogo-intersection-of-lines-by-coordinates-and-deltas)
+    + [cgIntPLbyCoo- COGO Intersection of Polylines by Coordinates](#cgintplbycoo--cogo-intersection-of-polylines-by-coordinates)
+    + [cgExtTrimLS- COGO Extend/Trim Line Segment](#cgexttrimls--cogo-extend-trim-line-segment)
+    + [cgOffsetLS- COGO Offset Line Segment](#cgoffsetls--cogo-offset-line-segment)
+    + [cgAreaByCoo- COGO Area by Coordinates](#cgareabycoo--cogo-area-by-coordinates)
+
 ## General Notes
 - The definitions, notations and concepts used by this library should be understood in the context of this library only.
 - A point represents a location which is defined by coordinates XY(Z), where X is the *abscissa* and Y is the *ordinate* 
@@ -24,7 +59,7 @@ The geometry element, measure, offset and their properties are shown in the figu
 - for a given *centerline*, *measure* and *offset*, calculate the *Point*
 - for a given *centerline* and coordinate (X/Y), calculate the other coordinate (Y/X)
 
-*Centerline* referencing functions work only if a *centerline* object has been successfully initialized prior to the function call (see [Initialize Centerline Objects](###Initialize Centerline Objects).
+*Centerline* referencing functions work only if a *centerline* object has been successfully initialized prior to the function call (see [Initialize Centerline Objects](#initialize-centerline-objects)).
 
 ### Initialize Centerline Objects
 
@@ -271,7 +306,21 @@ Formula result examples:
 - *#NUM!*: the *values* range/array doesn't have 6 or 7 columns (2D/3D coordinates)
 
 ## Coordinate Geometry Functions
+### Summary
 
+Functions in this category can be used to do basic coordinate geometry computations:
+- intersection between two lines defined by points, points and angle to x-axis and points and deltas (coordinate variation)
+- intersection between two polylines
+- coordinates of a line segment extended or trimmed
+- coordinates of a line segment offsetted
+and queries:
+- line segment length (distance between two points)
+- line angle with x-axis
+- given a reference line, identify on what side of it (left/right) a point is
+- given a bounding box, identify identify if a point is within its boundaries
+- area of a polygon
+ 
+### Functions Help
 #### cgDist2D- COGO Distance 2D
 
 ##### Parameters
