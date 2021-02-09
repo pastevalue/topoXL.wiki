@@ -15,8 +15,7 @@ The *measure* of a point along a geometry element is the distance to the point m
 The *offset* of a point along a geometry element is the perpendicular distance between the point and the element. Offset values are negative if the points are on the left hand side (LHS) along the geometry element and positive if they are on the right hand side (RHS).
 
 The geometry element, measure, offset and their properties are shown in the figure below.
-![](https://github.com/pastevalue/topoXL/blob/master/docs/udf_cl/geom_elem.png)
-
+![](img/geom_elem_descr.png)
 
 ### Summary
 *Centerline* referencing functions of this library deal with three scenarios:
@@ -25,9 +24,10 @@ The geometry element, measure, offset and their properties are shown in the figu
 - for a given *centerline*, *measure* and *offset*, calculate the *Point*
 - for a given *centerline* and coordinate (X/Y), calculate the other coordinate (Y/X)
 
-*Centerline* referencing functions work only if a *centerline* object has been successfully initialized prior to the function call (see [Initialize Centerline Objects](###Initialize Centerline Objects)).
+*Centerline* referencing functions work only if a *centerline* object has been successfully initialized prior to the function call (see [Initialize Centerline Objects](###Initialize Centerline Objects).
 
 ### Initialize Centerline Objects
+
 A *Centerline* object can be initialized from an *Excel table object*/VBA ListObject (not *Excel data range*). The initialisation is done when the workbook is opened (triggered by the workbook open event).
 
 #### Initialisation Table Description
@@ -494,5 +494,5 @@ Result type: number
 Returns the area of the polygon defined by the input coordinates
 
 ##### Errors returned
-- *#NUM!: the *coos* range/array doesn't have 2 columns (2D coordinates)
-- *#NUM!: the *coos* range/array doesn't have at least 3 sets of coordinates (minimum 3 points required to define a polygon)
+- *#NUM!*: the *coos* range/array doesn't have 2 columns (2D coordinates)
+- *#NUM!*: the *coos* range/array doesn't have at least 3 sets of coordinates (minimum 3 points required to define a polygon)
