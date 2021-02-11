@@ -37,9 +37,8 @@
 
 ## General Notes
 - The definitions, notations and concepts used by this library should be understood in the context of this library only.
-- A point represents a location which is defined by coordinates XY(Z), where X is the *abscissa* and Y is the *ordinate* 
-- An *Excel Array* is defined as a list of values. Some functions of this library return *Excel Arrays*. These functions should be used as *Array Formula* (*Ctrl + Shift + Enter*)
-
+- A point represents a location which is defined by coordinates XY(Z), where X is the *abscissa* and Y is the *ordinate*. Z is optional and represents the *applicate* (e.g. elevation).
+- An *Excel Array* is defined as a list of values. Some functions of this library return *Excel Arrays*. These functions should be used as *Array Formula* (*Ctrl + Shift + Enter*). Note that in newer versions of Excel 365 the *Ctrl + Shift + Enter* is optional as the new [Dynamic array formulas and spilled array behavior](https://support.microsoft.com/en-us/office/dynamic-array-formulas-and-spilled-array-behavior-205c6b06-03ba-4151-89a1-87a7eb36e531) take care of returning all values from the return array.
 
 ## Centerline Functions
 ### Terms and Concepts
