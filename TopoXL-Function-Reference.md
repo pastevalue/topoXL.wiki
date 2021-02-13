@@ -5,7 +5,7 @@
   * [Terms and Concepts](#terms-and-concepts)
   * [Summary](#summary)
   * [Initialize Centerline Objects](#initialize-centerline-objects)
-    + [Initialisation Table Description](#initialisation-table-description)
+    + [Initialization Table Description](#initialization-table-description)
   * [Functions Help](#functions-help)
     + [clPntByMeasOffset - Centerline Point by Measure and Offset](#clpntbymeasoffset---centerline-point-by-measure-and-offset)
     + [clMeasOffsetOfPnt - Centerline Measure and Offset of Point](#clmeasoffsetofpnt---centerline-measure-and-offset-of-point)
@@ -64,14 +64,14 @@ The geometry element, measure, offset and their properties are shown in the figu
 
 ### Initialize Centerline Objects
 
-A *Centerline* object can be initialized from an *Excel table object*/VBA ListObject (not *Excel data range*). The initialisation is done when the workbook is opened (triggered by the workbook open event).
+A *Centerline* object can be initialized from an *Excel table object*/VBA ListObject (not *Excel data range*). The initialization is done automatically if at least one UDF (User-Defined Function) is calling the ```getUserCLs``` method. This method will initialize all centerlines and will also refresh all formulas automatically to account for non-volatile UDFs.
 
-#### Initialisation Table Description
+#### Initialization Table Description
 Each row of the table represents a *centerline* element.
 
 The table must meet the following requirements:
 
-- table name starts with *tblCL*
+- table name starts with *tblCL* (under the ```Design``` contextual ribbon tab - while table is selected)
 - the table header must include *GeomType*, *InitType*, *Reversed* and *Measure* columns. Valid values are required for all of these columns
 - the table header must include the columns relevant for the geometry properties definition. Based on the value of  *GeomType*, the following columns and valid values are required:
 	+ *LineSegment*: *StartX*, *StartY*, *EndX*, *EndY*
@@ -97,8 +97,8 @@ The meaning and expected values of each column is detailed below:
 - *CenterY* is the Y coordinate of the geometry's center point
 - *Length* is the length of the geometry
 - *Radius* is the radius length of the geometry
-- *CurveDirection* is the direction of the curve. The accepted values are *CW* (clocwise) and *CCW* (counter-clocwise)
-- *StartTheta* is the angle in radians, counter-clocwise measured, measured between the tangent at entrance on a spiral and Ox axis
+- *CurveDirection* is the direction of the curve. The accepted values are *CW* (clockwise) and *CCW* (counterclockwise)
+- *StartTheta* is the angle in radians, counterclockwise measured, measured between the tangent at entrance on a spiral and Ox axis
 - *Reversed* is an indicator which defines where the *measure* of a geometry starts from. Accepted values are *TRUE* or *FALSE*. If a *centerline* element is reversed, the *measure* is applied starting from the *end* of the geometry
 - *Measure* is a number which indicates the starting value for measuring lengths along geometries
 
@@ -312,13 +312,14 @@ Formula result examples:
 Functions in this category can be used to do basic coordinate geometry computations:
 - intersection between two lines defined by points, points and angle to x-axis and points and deltas (coordinate variation)
 - intersection between two polylines
-- coordinates of a line segment extended or trimmed
-- coordinates of a line segment offsetted
+- coordinates of an extended/trimmed line segment
+- coordinates of an offsetted line segment 
+
 and queries:
 - line segment length (distance between two points)
 - line angle with x-axis
-- given a reference line, identify on what side of it (left/right) a point is
-- given a bounding box, identify identify if a point is within its boundaries
+- identify the side of a point (left/right) relative to a given reference line
+- identify if a point is within the boundaries of a given bounding box
 - area of a polygon
  
 ### Functions Help
@@ -527,7 +528,7 @@ Returns the coordinates of the extended/trimmed line segment.
 
 Result type: *Excel Array* – four numbers
 
-Returns the coordinates of the offseted line segment.
+Returns the coordinates of the offsetted line segment.
 
 ##### Errors returned
 - *#NUM!*: the input coordinates define the same location
